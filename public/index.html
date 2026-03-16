@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA DFS Lineup Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏀 NBA DFS Lineup Optimizer</h1>
+            <p class="subtitle">优化你的梦幻体育阵容</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 步骤 1: 导入数据 -->
+            <section class="step" id="step1">
+                <h2>步骤 1: 导入球员数据</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <p>拖拽 CSV 文件到此处</p>
+                        <p class="or">或</p>
+                        <input type="file" id="fileInput" accept=".csv">
+                        <label for="fileInput" class="btn btn-primary">选择文件</label>
+                    </div>
+                </div>
+                <div class="format-hint">
+                    <p><strong>CSV 格式要求：</strong></p>
+                    <code>Name,Position,Salary,ProjectedPoints,Team,Opponent</code>
+                </div>
+            </section>
+
+            <!-- 步骤 2: 数据预览 -->
+            <section class="step" id="step2" style="display: none;">
+                <h2>球员数据预览</h2>
+                <div class="stats-summary" id="statsSummary"></div>
+                <div class="filter-controls">
+                    <select id="positionFilter">
+                        <option value="">所有位置</option>
+                        <option value="PG">PG</option>
+                        <option value="SG">SG</option>
+                        <option value="SF">SF</option>
+                        <option value="PF">PF</option>
+                        <option value="C">C</option>
+                        <option value="G">G</option>
+                        <option value="F">F</option>
+                        <option value="UTIL">UTIL</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="points">按得分排序</option>
+                        <option value="salary">按薪资排序</option>
+                        <option value="name">按姓名排序</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="playersTable">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>位置</th>
+                                <th>薪资</th>
+                                <th>预计得分</th>
+                                <th>球队</th>
+                                <th>对手</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playersTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 步骤 3: 配置约束 -->
+            <section class="step" id="step3" style="display: none;">
+                <h2>步骤 2: 配置约束</h2>
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="platformSelect">平台</label>
+                        <select id="platformSelect">
+                            <option value="draftkings">DraftKings ($50,000)</option>
+                            <option value="fanduel">FanDuel ($60,000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="salaryCap">薪资上限</label>
+                        <input type="number" id="salaryCap" value="50000" min="0">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步骤 4: 优化阵容 -->
+            <section class="step" id="step4" style="display: none;">
+                <h2>步骤 3: 优化阵容</h2>
+                <button class="btn btn-large btn-primary" id="optimizeBtn">
+                    <span class="btn-text">开始优化</span>
+                </button>
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在优化中...</p>
+                </div>
+            </section>
+
+            <!-- 结果: 最优阵容 -->
+            <section class="step result-section" id="resultSection" style="display: none;">
+                <h2>🎉 最优阵容</h2>
+                <div class="result-summary" id="resultSummary"></div>
+                <div class="table-container">
+                    <table id="lineupTable">
+                        <thead>
+                            <tr>
+                                <th>位置</th>
+                                <th>球员</th>
+                                <th>位置</th>
+                                <th>薪资</th>
+                                <th>预计得分</th>
+                                <th>球队</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lineupTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="export-buttons">
+                    <button class="btn btn-secondary" id="exportCsvBtn">导出 CSV</button>
+                    <button class="btn btn-secondary" id="exportJsonBtn">导出 JSON</button>
+                    <button class="btn btn-primary" id="restartBtn">重新开始</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 示例数据按钮 -->
+        <div class="demo-section">
+            <button class="btn btn-secondary" id="loadDemoBtn">
+                加载示例数据
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
